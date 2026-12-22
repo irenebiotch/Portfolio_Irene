@@ -995,7 +995,6 @@ footer .fn{display:block}
        <div class="idrow c"><span>EMAIL:</span><a id="idmail" href="#">…</a><button type="button" class="cp" data-cp="mail" aria-label="Copiar email">copiar</button></div>
        <div class="idrow c"><span>INSTAGRAM:</span><a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="ig" aria-label="Copiar Instagram">copiar</button></div>
        <div class="idrow c"><span>TIKTOK:</span><a href="https://www.tiktok.com/@lartdire" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="tt" aria-label="Copiar TikTok">copiar</button></div>
-       <div class="idrow c"><span>TELÉFONO:</span><a href="tel:+34603647906">+34 603 64 79 06</a><button type="button" class="cp" data-cp="tel" aria-label="Copiar teléfono">copiar</button></div>
        <div class="idrow c" id="idli" hidden><span>LINKEDIN:</span><a id="idlink" href="#" target="_blank" rel="noopener">Irene Biot Chulilla</a><button type="button" class="cp" data-cp="li" aria-label="Copiar LinkedIn">copiar</button></div>
               <div class="idbot"><div class="barcode" aria-hidden="true"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i></div><div class="minipol" aria-hidden="true"><img src="img/trabajos/t/casa-frontal.webp" alt="" loading="lazy"><span>mi rincón 3D</span></div></div>
               <i class="idtape" aria-hidden="true"></i>
@@ -1285,7 +1284,7 @@ $('#idflip2').addEventListener('click',()=>flipId(true));
       setTimeout(()=>{if(idTouched)return;flipId(true);setTimeout(()=>{if(!idTouched)flipId(false)},2200)},500)}};
   addEventListener('scroll',idChk,{passive:true})}
 
-$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',tel:'+34 603 64 79 06',li:LI_URL}[b.dataset.cp];
+$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',li:LI_URL}[b.dataset.cp];
   try{await navigator.clipboard.writeText(v);idm.textContent='Copiado: '+v}catch(_){idm.textContent=v}}));
 
 /* menú activo */
