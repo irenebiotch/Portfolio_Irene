@@ -20,6 +20,11 @@
 .igbody .igst div{background:#fffdf6}.igbody .igst div:first-child{background:#8EC5E8}
 .igwin .ltav{width:58px;height:58px}.igwin .lth{gap:10px}.igwin .ltst span{font-size:9.5px;letter-spacing:-.2px}
 .cv{margin-bottom:18px}
+.wdesc{max-width:54ch}.wdesc b{display:block;color:var(--ink);font-weight:800;font-size:15.5px;margin-bottom:3px}
+.wdesc .wsub{display:block;margin:14px 0 6px;font-weight:800;color:var(--acc);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.wdesc ul{list-style:none;margin:0;padding:0;display:inline-block;text-align:left}
+.wdesc li{position:relative;padding-left:22px;margin:4px 0;color:var(--ink)}
+.wdesc li:before{content:"✦";position:absolute;left:0;top:2px;color:var(--acc);font-size:12px}
 </style></head><body>
 <style>.ico i.lg{background:none;box-shadow:none;width:58px;height:58px;display:grid;place-items:center}.ico i.lg img{width:46px;height:46px;object-fit:contain;display:block}.big.lg{background:none!important;box-shadow:none!important;display:grid;place-items:center}.big.lg img{width:70%;height:70%;object-fit:contain}
 </style>
@@ -271,7 +276,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wf svg{width:clamp(96px,11vw,150px);height:auto}
 .wf small{font-weight:600;color:var(--soft);font-size:12.5px;letter-spacing:0}
 .wf[aria-expanded=true]{background:light-dark(rgba(142,197,232,.18),rgba(142,197,232,.12))}
-.wf.l1{grid-column:1;grid-row:1;justify-self:end}.wf.l2{grid-column:1;grid-row:2;justify-self:start}.wf.l3{grid-column:1;grid-row:3;justify-self:center}.wf.l4{grid-column:1;grid-row:4;justify-self:end}
+.wf.l1{grid-column:1;grid-row:1;justify-self:end}.wf.l2{grid-column:1;grid-row:2/4;justify-self:start}.wf.l3{grid-column:1;grid-row:3;justify-self:center}.wf.l4{grid-column:1;grid-row:4;justify-self:center}
 .wf.r1{grid-column:3;grid-row:1;justify-self:start}.wf.r2{grid-column:3;grid-row:2/4;justify-self:end}.wf.r3{grid-column:3;grid-row:4;justify-self:center}
 .wlabel{position:relative;margin-top:-14px;z-index:4}
 .wlabel span:empty{display:none}
@@ -784,6 +789,9 @@ footer .fn{display:block}
 @media(max-width:820px){#desk .h11{display:none!important}}
 @media(max-width:760px){#desk .h10{display:none!important}}
 @media(max-width:700px){#desk .h9{display:none!important}}
+/* el AirDrop se ve siempre: en ventanas estrechas va arriba, centrado */
+@media(max-width:1100px){#desk .adp{right:auto!important;left:calc(50% - 100px);top:3%!important;z-index:6}#desk [data-st=camera]{display:none}#desk #name{top:53%}#desk #bub{left:8%!important;top:78%!important}}
+@media(max-width:700px){#desk #name{top:47%}}
 
 .wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
 .wk{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 18px;transition:translate .2s}
@@ -820,7 +828,7 @@ footer .fn{display:block}
     <figure class="drag pol tape" style="right:4%;top:6%;width:clamp(112px,14%,170px);--r:6deg"><img src="img/yo/orla.webp" alt="Irene con la beca y la toga de la orla" loading="lazy"></figure>
     <figure class="drag pol tape pk ml" style="right:15%;top:52%;width:clamp(104px,13%,160px);--r:-7deg"><img src="img/yo/cafe.webp" alt="Un capuchino en una taza amarilla" loading="lazy"></figure>
 
-    <div class="drag airdrop hm h13" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
+    <div class="drag airdrop adp" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
     <div class="drag bub hm h10" id="bub" style="left:22%;top:70%;width:200px;--r:-2deg"><span>¿Haces videojuegos?</span><span>¡Sí! Diseño, código, 3D y sonido</span></div>
     <div class="drag tog hm h12" style="right:3%;top:40%;--r:3deg">Disponible para proyectos <button id="avail" aria-pressed="true" aria-label="Disponible para proyectos"></button></div>
     <a class="drag folder h11" href="#software" style="right:3%;top:77%"></a>
@@ -938,14 +946,14 @@ footer .fn{display:block}
      <p class="igsub">Proyecto personal · ilustración y diseño de personajes</p>
      <div class="igchips"><a class="igchip" href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">@lartdire ↗</a><a class="igchip" href="https://linktr.ee/lartdire" target="_blank" rel="noopener">linktr.ee/lartdire ↗</a></div>
      <div class="igbox"><small>Mi rincón</small><span>Un espacio para dibujar lo que me inspira: personajes, mundos y pequeñas escenas en forma de ilustración digital.</span></div>
-     <div class="igst"><div><b data-ig="followers">1.067</b><span>seguidores en Instagram</span></div><div><b data-ig="posts">21</b><span>publicaciones</span></div><div><b data-ig="following">184</b><span>seguidos</span></div></div>
+     <div class="igst"><div><b data-ig="followers">1.079</b><span>seguidores en Instagram</span></div><div><b data-ig="posts">21</b><span>publicaciones</span></div><div><b data-ig="following">184</b><span>seguidos</span></div></div>
      <p class="igfoot">Cifras de la cuenta en <span data-ig="fecha">diciembre de 2026</span> · <a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
     <div class="ltphone">
      <div class="ltscr">
       <i class="ltnotch" aria-hidden="true"></i>
       <div class="ltscroll">
-       <div class="lth"><span class="ltav noring"><img src="img/trabajos/pers-chica.webp" alt="Dibujo de perfil de lartdire"></span><div class="ltst"><div><b data-ig="posts">21</b><span>publicaciones</span></div><div><b data-ig="followers">1.067</b><span>seguidores</span></div><div><b data-ig="following">184</b><span>seguidos</span></div></div></div>
+       <div class="lth"><span class="ltav noring"><img src="img/trabajos/pers-chica.webp" alt="Dibujo de perfil de lartdire"></span><div class="ltst"><div><b data-ig="posts">21</b><span>publicaciones</span></div><div><b data-ig="followers">1.079</b><span>seguidores</span></div><div><b data-ig="following">184</b><span>seguidos</span></div></div></div>
        <div class="ltname">Irene Biot C | Ilustración</div>
        <div class="ltbtn"><a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">Seguir</a><a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">Ver perfil</a></div>
        <div class="lttab" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
@@ -995,6 +1003,7 @@ footer .fn{display:block}
        <div class="idrow c"><span>EMAIL:</span><a id="idmail" href="#">…</a><button type="button" class="cp" data-cp="mail" aria-label="Copiar email">copiar</button></div>
        <div class="idrow c"><span>INSTAGRAM:</span><a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="ig" aria-label="Copiar Instagram">copiar</button></div>
        <div class="idrow c"><span>TIKTOK:</span><a href="https://www.tiktok.com/@lartdire" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="tt" aria-label="Copiar TikTok">copiar</button></div>
+       <div class="idrow c"><span>TELÉFONO:</span><a href="tel:+34603647906">+34 603 64 79 06</a><button type="button" class="cp" data-cp="tel" aria-label="Copiar teléfono">copiar</button></div>
        <div class="idrow c" id="idli" hidden><span>LINKEDIN:</span><a id="idlink" href="#" target="_blank" rel="noopener">Irene Biot Chulilla</a><button type="button" class="cp" data-cp="li" aria-label="Copiar LinkedIn">copiar</button></div>
               <div class="idbot"><div class="barcode" aria-hidden="true"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i></div><div class="minipol" aria-hidden="true"><img src="img/trabajos/t/casa-frontal.webp" alt="" loading="lazy"><span>mi rincón 3D</span></div></div>
               <i class="idtape" aria-hidden="true"></i>
@@ -1079,8 +1088,8 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return
 const PHI=()=>'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 120\'%3E%3Crect width=\'120\' height=\'120\' fill=\'%23FFF3B8\'/%3E%3Cg fill=\'none\' stroke=\'%239A7F1E\' stroke-width=\'6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M60 20l32 18v36L60 92 28 74V38Z\'/%3E%3Cpath d=\'M28 38l32 18 32-18M60 56v36\'/%3E%3C/g%3E%3C/svg%3E';
 /* ---------- trabajos ---------- */
 const WK=[
- ['3d','casa-rosa','Casa de Coraline','Blender · modelado y render · película Coraline',['casa-frontal','casa-lateral-derecho','casa-lateral-izquierdo','casa-trasera'],null,'.blend'],
- ['3d','robots-bosque','Robot salvaje','3ds Max · modelado y render · película Robot salvaje (The Wild Robot)',['robots-roz-alternativa','robots-roz-normal','robots-soleado','robots-camara-ambiente','robots-detalles'],null,'.max'],
+ ['3d','casa-rosa','Casa de Coraline','Blender · modelado y render · película Coraline',['casa-frontal','casa-lateral-derecho','casa-lateral-izquierdo','casa-trasera'],null,'.blend','<span class="wsub">Me he encargado de</span><ul><li>Planos de la casa</li><li>Modelado</li><li>Renders</li><li>Texturizado</li></ul>'],
+ ['3d','robots-bosque','Robot salvaje','3ds Max · modelado y render · película Robot salvaje (The Wild Robot)',['robots-roz-alternativa','robots-roz-normal','robots-soleado','robots-camara-ambiente','robots-detalles'],null,'.max','<span class="wsub">Me he encargado de</span><ul><li>Modelado de los robots</li><li>Texturizado</li><li>Renders</li></ul>'],
  ['pers','chica','Chica','Diseño de personajes · ilustración digital',['pers-chica']],
  ['pers','padre-hija','Mi padre y yo','Diseño de personajes · ilustración digital',['pers-padre-hija']],
  ['pers','patito','Patito','Diseño de personajes · ilustración digital',['pers-patito']],
@@ -1109,9 +1118,9 @@ const WK=[
  ['arte','chica-rosa','Chica en rosa','Ilustración digital',['img2/arte-chica-rosa']],
  ['arte','elfa-alas','Genshin Impact','Fanart · ilustración digital',['img2/arte-elfa-alas']],
  ['arte','futbolista-cadenas','Blue Lock','Fanart · ilustración digital',['img2/arte-futbolista-cadenas']],
- ['fig','archivo-del-tiempo','El Archivo del Tiempo','Videojuego · Vistabella del Maestrat',['juego-archivo-del-tiempo','juego-archivo-banner','juego-archivo-personajes'],['https://arleqquino.itch.io/el-archivo-del-tiempo','Jugar en itch.io']],
- ['fig','un-dia-al-bosc','Un dia al bosc','Videojuego · prototipo en valenciano',['img2/dia-bosc-libro'],['https://irenebiotc.itch.io/un-dia-al-bosc','Jugar en itch.io'],'.exe','Prototipo de videojuego educativo en valenciano, desarrollado en la Universitat Jaume I.'],
- ['ps','beauty-montesinos','Beauty Montesinos','Web · peluquería y estética en Moncada',['img2/montesinos'],['https://beautymontesinos.es/','Visitar la web']]
+ ['fig','archivo-del-tiempo','El Archivo del Tiempo','Videojuego · Vistabella del Maestrat',['juego-archivo-del-tiempo','juego-archivo-banner','juego-archivo-personajes'],['https://arleqquino.itch.io/el-archivo-del-tiempo','Jugar en itch.io'],'.exe','<b>Proyecto en colaboración con la Universitat Jaume I</b>Un juego para conocer el pueblo de Vistabella del Maestrat.<span class="wsub">Me he encargado de</span><ul><li>Arte y fondos</li><li>Diseño de la protagonista</li><li>Programación y arte de un minijuego</li><li>Ideas para el juego</li><li>Gestión del proyecto en Jira</li></ul>'],
+ ['fig','un-dia-al-bosc','Un dia al bosc','Videojuego · prototipo en valenciano',['img2/dia-bosc-libro'],['https://irenebiotc.itch.io/un-dia-al-bosc','Jugar en itch.io'],'.exe','<b>Prototipo de videojuego educativo en valenciano</b>Para que los niños aprendan a identificar nutrientes, a comer de forma equilibrada y a saber de dónde vienen los alimentos.<span class="wsub">Me he encargado de</span><ul><li>Interfaz del juego</li><li>Diseño de la gallina fina</li><li>Parte visual: ingredientes, manteles y minijuego</li><li>Planteamiento didáctico</li></ul>'],
+ ['ps','beauty-montesinos','Beauty Montesinos','Web · peluquería y estética en Moncada',['img2/montesinos'],['https://beautymontesinos.es/','Visitar la web'],'.html','<span class="wsub">Me he encargado de</span><ul><li>Diseño de la web</li><li>Programación</li><li>Arte</li></ul>']
 ];
 /* las imágenes nuevas van en img2/ (img/ ya está al máximo de archivos de GitHub). Se indican como 'img2/nombre' */
 const IMG=f=>f.startsWith('img2/')?`${f}.webp`:`img/trabajos/${f}.webp`,TH=f=>f.startsWith('img2/')?f.replace('img2/','img2/t/')+'.webp':`img/trabajos/t/${f}.webp`;
@@ -1135,16 +1144,16 @@ const vjBoard=w=>{const b=VJ[w[1]];let n=0;
  <nav class="vjnav">${b.map(([h],k)=>`<button type="button" data-vjg="${k}">${h}</button>`).join('')}</nav>
  ${b.map(([h,k2,it],k)=>`<section class="vjsec vj-${k2}" id="vjg${k}"><h5 class="vjg">${h}</h5>${typeof it[0][1]==='number'?`<div class="vjj">${[...new Set(it.map(x=>x[1]))].map(r=>`<div class="vjjr">${it.filter(x=>x[1]===r).map(([f,,ar])=>`<button class="vji" data-vjz="${n++}" aria-label="Ampliar ${h}" style="--d:${(n%5)*.1}s;flex:${ar} 1 0"><img src="img/vj/${f}.webp" alt="${h}" loading="lazy" style="aspect-ratio:${ar}"></button>`).join('')}</div>`).join('')}</div>`:`<div class="vjr">${it.map(([f,l])=>`<button class="vji" data-vjz="${n++}" aria-label="Ampliar ${h}" style="--d:${(n%5)*.1}s"><span class="vjp"><img src="img/vj/${f}.webp" alt="${h}" loading="lazy"></span></button>`).join('')}</div>`}</section>`).join('')}</div>`};
 const FN={'3d':'Modelado 3D',ani:'Animación',fig:'Videojuegos',ps:'Web',arte:'Arte',pers:'Diseño de personajes',trad:'Tradicional'};
-const EMPTY={pers:'Aquí irán mis personajes.',trad:'Aquí irá mi dibujo tradicional.',arte:'Aquí irá mi arte.',fig:'Aquí irá el videojuego que hice para Vista Bella del Maestrat.',ani:'Animación en proceso.',ps:'Aquí irá la web que hice para Beauty Montesinos.'};
+const EMPTY={pers:'Aquí irán mis personajes.',trad:'Aquí irá mi dibujo tradicional.',arte:'Aquí irá mi arte.',fig:'Aquí irá el videojuego que hice para Vista Bella del Maestrat.',ps:'Aquí irá la web que hice para Beauty Montesinos.'};
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,32);
 const ext=w=>isVid(w)?'.mp4':(w[6]||EXT[w[0]]);
 const fname=w=>slug(w[2])+ext(w);
 const ofCat=c=>WK.map((w,i)=>[w,i]).filter(([w])=>w[0]===c).map(([,i])=>i);
 const thumb=w=>isVid(w)||!w[4][0]?`${PHI()}`:TH(w[4][0]);
 const folderSvg=c=>`<svg viewBox="0 0 150 108" aria-hidden="true"><path d="M0 14C0 6 6 0 14 0h34c6 0 9 2 12 6l8 10h68c8 0 14 6 14 14v64c0 8-6 14-14 14H14c-8 0-14-6-14-14Z" fill="${c[0]}"/><path d="M0 44c0-8 6-14 14-14h122c8 0 14 6 14 14v50c0 8-6 14-14 14H14c-8 0-14-6-14-14Z" fill="${c[1]}"/></svg>`;
-const POS={'3d':'l1',fig:'l2',pers:'l3',trad:'l4',arte:'r1',ani:'r2',ps:'r3'};
+const POS={'3d':'l1',fig:'l2',pers:'l4',trad:'r1',arte:'r2',ps:'r3'};
 let wcur=null,wimg=0,openCat=null;
-$('#wfold').innerHTML=['3d','fig','pers','trad','arte','ani','ps'].map(c=>`<button class="wf ${POS[c]}" data-cat="${c}" aria-expanded="false" aria-controls="fpop">${folderSvg(FC[c])}${FL[c]}<small>${ofCat(c).length?ofCat(c).length+(ofCat(c).length>1?' archivos':' archivo'):(c==='ani'?'en proceso':'próximamente')}</small></button>`).join('');
+$('#wfold').innerHTML=['3d','fig','pers','trad','arte','ps'].map(c=>`<button class="wf ${POS[c]}" data-cat="${c}" aria-expanded="false" aria-controls="fpop">${folderSvg(FC[c])}${FL[c]}<small>${ofCat(c).length?ofCat(c).length+(ofCat(c).length>1?' archivos':' archivo'):(c==='ani'?'en proceso':'próximamente')}</small></button>`).join('');
 const kfs=(arr)=>arr.map(x=>`<span class="wkf" style="left:${x}%"></span>`).join('');
 const sideList=(c)=>`<ul>${ofCat(c).map(i=>`<li class="${i===wcur?'on':''}" data-sel="${i}" style="cursor:pointer"><i></i>${fname(WK[i])}</li>`).join('')}</ul>`;
 const media=(w,imgs)=>isVid(w)?`<video id="wv" src="vid/${w[1]}.mp4" poster="${PHI()}" controls playsinline preload="none"></video>`:!imgs.length?`<div class="wsite"><b>${w[5]?w[5][0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):w[2]}</b><span>${w[3]}</span></div>`:`<img src="${IMG(imgs[wimg])}" alt="${w[2]} · imagen ${wimg+1} de ${imgs.length}" data-zoom data-k="${wimg}"><button class="zoomb" data-zoom>Ampliar</button>`;
@@ -1187,7 +1196,7 @@ const renderApp=()=>{
     <div class="wpn side" style="grid-area:layers"><h5>Proyectos</h5>${sideList('dis')}<h5 style="margin-top:10px">Kit de marca</h5><div class="wsw"><i style="background:#8EC5E8"></i><i style="background:#BEDFF5"></i><i style="background:#F8F2DC"></i><i style="background:#EBD06A"></i><i style="background:#5B80A6"></i></div></div>`}
   const app=$('#app');app.className='app plain';
   const th=imgs.length>1&&!isVid(w)?`<div class="wthumbs">${imgs.map((x,k)=>`<button data-ci="${k}" aria-pressed="${k===wimg}" aria-label="Imagen ${k+1} de ${imgs.length}"><img src="${TH(x)}" alt=""></button>`).join('')}</div>`:'';
-  const nt=w[7]?`<p class="wdesc">${w[7]}</p>`:'';
+  const nt=w[7]?`<div class="wdesc">${w[7]}</div>`:'';
   const lk=w[5]?`<div class="wlinkrow"><a class="btn main" href="${w[5][0]}" target="_blank" rel="noopener">${w[5][1]} ↗</a></div>`:'';
   app.innerHTML=`<div class="wframe">${media(w,imgs)}</div>${th||lk||nt?`<div class="wextra">${th}${nt}${lk}</div>`:''}`;
   if(c==='fig'&&VJ[w[1]])app.innerHTML=vjBoard(w);
@@ -1229,6 +1238,7 @@ const SW=[
  ['Diseño'],
  ['ps','Photoshop','#3F7FB5','Retoque e ilustración.',0],
  ['figma','Figma','#d98a95','Diseño de interfaces y prototipos.',0],
+ ['krita','Krita','#8a7a9a','Dibujo e ilustración digital.',0],
  ['3D y videojuegos'],
  ['blender','Blender','#c47a4c','Modelado 3D y renders.',0],
  ['autocad','AutoCAD','#B8453F','Diseño técnico y modelado.',0],
@@ -1237,6 +1247,7 @@ const SW=[
  ['unity','Unity','#4a4a4a','Desarrollo de videojuegos.',0],
  ['procreate','Procreate','#6f6a9a','Dibujo y diseño conceptual.',0],
  ['github','GitHub','#5f6b73','Control de versiones.',0],
+ ['jira','Jira','#3F7FB5','Gestión de proyectos en equipo.',0],
  ['Inteligencia artificial','Solo uso la IA cuando es realmente necesario o cuando se me pide de forma explícita.'],
  ['claude','Claude','#c96f4a','Apoyo puntual, solo cuando hace falta.',0],
  ['chatgpt','ChatGPT','#4f7a6a','Apoyo puntual, solo cuando hace falta.',0]
@@ -1284,7 +1295,7 @@ $('#idflip2').addEventListener('click',()=>flipId(true));
       setTimeout(()=>{if(idTouched)return;flipId(true);setTimeout(()=>{if(!idTouched)flipId(false)},2200)},500)}};
   addEventListener('scroll',idChk,{passive:true})}
 
-$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',li:LI_URL}[b.dataset.cp];
+$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',tel:'+34 603 64 79 06',li:LI_URL}[b.dataset.cp];
   try{await navigator.clipboard.writeText(v);idm.textContent='Copiado: '+v}catch(_){idm.textContent=v}}));
 
 /* menú activo */
@@ -1353,7 +1364,7 @@ if(!RM){
 
 /* cifras de Instagram: cámbialas aquí y se actualizan en toda la web */
 {
- const IG_STATS={posts:'21',followers:'1.067',following:'184',fecha:'diciembre de 2026'};
+ const IG_STATS={posts:'21',followers:'1.079',following:'184',fecha:'diciembre de 2026'};
  document.querySelectorAll('[data-ig]').forEach(e=>{const v=IG_STATS[e.dataset.ig];if(v!=null)e.textContent=v});
 }
 </script>
