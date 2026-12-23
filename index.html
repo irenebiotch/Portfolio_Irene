@@ -789,8 +789,9 @@ footer .fn{display:block}
 @media(max-width:820px){#desk .h11{display:none!important}}
 @media(max-width:760px){#desk .h10{display:none!important}}
 @media(max-width:700px){#desk .h9{display:none!important}}
-/* AirDrop: en ordenador y tablet (en ventanas estrechas va arriba, centrado); en móvil se oculta */
-@media(min-width:701px) and (max-width:1100px){#desk .adp{right:auto!important;left:calc(50% - 100px);top:3%!important;z-index:6}#desk [data-st=camera]{display:none}#desk #name{top:53%}#desk #bub{left:8%!important;top:78%!important}}
+/* el AirDrop se ve siempre: en ventanas estrechas va arriba, centrado */
+@media(max-width:1100px){#desk .adp{right:auto!important;left:calc(50% - 100px);top:3%!important;z-index:6}#desk [data-st=camera]{display:none}#desk #name{top:53%}#desk #bub{left:8%!important;top:78%!important}}
+@media(max-width:700px){#desk #name{top:47%}}
 
 .wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
 .wk{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 18px;transition:translate .2s}
@@ -827,7 +828,7 @@ footer .fn{display:block}
     <figure class="drag pol tape" style="right:4%;top:6%;width:clamp(112px,14%,170px);--r:6deg"><img src="img/yo/orla.webp" alt="Irene con la beca y la toga de la orla" loading="lazy"></figure>
     <figure class="drag pol tape pk ml" style="right:15%;top:52%;width:clamp(104px,13%,160px);--r:-7deg"><img src="img/yo/cafe.webp" alt="Un capuchino en una taza amarilla" loading="lazy"></figure>
 
-    <div class="drag airdrop hm adp" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
+    <div class="drag airdrop adp" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
     <div class="drag bub hm h10" id="bub" style="left:22%;top:70%;width:200px;--r:-2deg"><span>¿Haces videojuegos?</span><span>¡Sí! Diseño, código, 3D y sonido</span></div>
     <div class="drag tog hm h12" style="right:3%;top:40%;--r:3deg">Disponible para proyectos <button id="avail" aria-pressed="true" aria-label="Disponible para proyectos"></button></div>
     <a class="drag folder h11" href="#software" style="right:3%;top:77%"></a>
