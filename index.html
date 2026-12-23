@@ -789,9 +789,13 @@ footer .fn{display:block}
 @media(max-width:820px){#desk .h11{display:none!important}}
 @media(max-width:760px){#desk .h10{display:none!important}}
 @media(max-width:700px){#desk .h9{display:none!important}}
-/* el AirDrop se ve siempre: en ventanas estrechas va arriba, centrado */
-@media(max-width:1100px){#desk .adp{right:auto!important;left:calc(50% - 100px);top:3%!important;z-index:6}#desk [data-st=camera]{display:none}#desk #name{top:53%}#desk #bub{left:8%!important;top:78%!important}}
-@media(max-width:700px){#desk #name{top:47%}}
+/* móvil en horizontal: sin burbujas de chat, para que no se monten con la barra */
+@media(pointer:coarse) and (max-height:500px){#desk #bub{display:none!important}}
+/* "Disponible para proyectos" se ve siempre: en tablet y móvil va centrado bajo los botones */
+@media(max-width:950px){#desk [data-st=cloud]{display:none}#desk .disp{display:flex!important;left:0!important;right:0!important;margin:0 auto;width:max-content;top:calc(53% + 155px)!important}}
+@media(max-width:700px){#desk{height:730px}#desk #name{top:40%}#desk .disp{top:450px!important}}
+/* AirDrop: en ordenador y tablet (en ventanas estrechas va arriba, centrado); en móvil se oculta */
+@media(min-width:701px) and (max-width:1100px){#desk .adp{right:auto!important;left:calc(50% - 100px);top:3%!important;z-index:6}#desk [data-st=camera]{display:none}#desk #name{top:53%}#desk #bub{left:8%!important;top:78%!important}}
 
 .wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
 .wk{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 18px;transition:translate .2s}
@@ -800,6 +804,7 @@ footer .fn{display:block}
 .wtag{position:absolute;top:20px;left:20px;background:var(--paper);color:#3a302a;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
 .dots i{background:#E1A0A8!important}.dots i:nth-child(2){background:#e9c98f!important}.dots i:nth-child(3){background:#A3A276!important}
 .tog button{background:#A3A276}.tog button[aria-pressed=false]{background:#c9beb3}
+@media(pointer:coarse) and (max-height:500px){#desk .disp{top:calc(53% + 141px)!important}}
 </style>
 <header id="bar">
   <a href="#inicio">Irene Biot</a>
@@ -828,9 +833,9 @@ footer .fn{display:block}
     <figure class="drag pol tape" style="right:4%;top:6%;width:clamp(112px,14%,170px);--r:6deg"><img src="img/yo/orla.webp" alt="Irene con la beca y la toga de la orla" loading="lazy"></figure>
     <figure class="drag pol tape pk ml" style="right:15%;top:52%;width:clamp(104px,13%,160px);--r:-7deg"><img src="img/yo/cafe.webp" alt="Un capuchino en una taza amarilla" loading="lazy"></figure>
 
-    <div class="drag airdrop adp" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
+    <div class="drag airdrop hm adp" style="right:18%;top:2%;width:200px;--r:2deg"><b>AirDrop</b><p id="adtxt">Irene quiere compartir su portfolio contigo.</p><div><button id="adno">Rechazar</button><button id="adyes">Aceptar</button></div></div>
     <div class="drag bub hm h10" id="bub" style="left:22%;top:70%;width:200px;--r:-2deg"><span>¿Haces videojuegos?</span><span>¡Sí! Diseño, código, 3D y sonido</span></div>
-    <div class="drag tog hm h12" style="right:3%;top:40%;--r:3deg">Disponible para proyectos <button id="avail" aria-pressed="true" aria-label="Disponible para proyectos"></button></div>
+    <div class="drag tog disp" style="right:3%;top:40%;--r:3deg">Disponible para proyectos <button id="avail" aria-pressed="true" aria-label="Disponible para proyectos"></button></div>
     <a class="drag folder h11" href="#software" style="right:3%;top:77%"></a>
     <a class="drag folder hm h11" href="#trabajos" style="right:13%;top:79%"></a>
     <div class="drag" style="left:37%;top:4%;width:clamp(64px,7%,96px);--r:-8deg" data-st="camera"></div>
@@ -1003,7 +1008,6 @@ footer .fn{display:block}
        <div class="idrow c"><span>EMAIL:</span><a id="idmail" href="#">…</a><button type="button" class="cp" data-cp="mail" aria-label="Copiar email">copiar</button></div>
        <div class="idrow c"><span>INSTAGRAM:</span><a href="https://www.instagram.com/lartdire/" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="ig" aria-label="Copiar Instagram">copiar</button></div>
        <div class="idrow c"><span>TIKTOK:</span><a href="https://www.tiktok.com/@lartdire" target="_blank" rel="noopener">@lartdire</a><button type="button" class="cp" data-cp="tt" aria-label="Copiar TikTok">copiar</button></div>
-       <div class="idrow c"><span>TELÉFONO:</span><a href="tel:+34603647906">+34 603 64 79 06</a><button type="button" class="cp" data-cp="tel" aria-label="Copiar teléfono">copiar</button></div>
        <div class="idrow c" id="idli" hidden><span>LINKEDIN:</span><a id="idlink" href="#" target="_blank" rel="noopener">Irene Biot Chulilla</a><button type="button" class="cp" data-cp="li" aria-label="Copiar LinkedIn">copiar</button></div>
               <div class="idbot"><div class="barcode" aria-hidden="true"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i></div><div class="minipol" aria-hidden="true"><img src="img/trabajos/t/casa-frontal.webp" alt="" loading="lazy"><span>mi rincón 3D</span></div></div>
               <i class="idtape" aria-hidden="true"></i>
@@ -1295,7 +1299,7 @@ $('#idflip2').addEventListener('click',()=>flipId(true));
       setTimeout(()=>{if(idTouched)return;flipId(true);setTimeout(()=>{if(!idTouched)flipId(false)},2200)},500)}};
   addEventListener('scroll',idChk,{passive:true})}
 
-$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',tel:'+34 603 64 79 06',li:LI_URL}[b.dataset.cp];
+$$('.cp').forEach(b=>b.addEventListener('click',async()=>{const v={mail:ML,ig:'@lartdire',tt:'@lartdire',li:LI_URL}[b.dataset.cp];
   try{await navigator.clipboard.writeText(v);idm.textContent='Copiado: '+v}catch(_){idm.textContent=v}}));
 
 /* menú activo */
